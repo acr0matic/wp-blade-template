@@ -1,0 +1,21 @@
+.b-search {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  width: 100%;
+  max-width: 26rem;
+
+  input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--color-muted);
+    border-radius: var(--border-radius);
+    background-color: $palette-white;
+    color: $color-text__primary;
+    font: inherit;
+  }
+
+  input::placeholder {
+    color: var(--color-muted);
+  }
+}

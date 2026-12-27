@@ -1,0 +1,48 @@
+// -----------------------------------------------------------------------------
+// В этом файле прописываются общие стили для всех секций сайта
+// -----------------------------------------------------------------------------
+
+.section {
+  @include mq($until: tablet) {
+    padding: 36px 0 48px;
+  }
+
+  padding: 64px 0 80px;
+
+  &__title {
+    @include mq($until: tablet) {
+      font-size: var(--font-title-small);
+    }
+
+    margin-bottom: 24px;
+    font-size: var(--font-title-medium);
+  }
+
+  &__date {
+    display: block;
+    margin-bottom: 24px;
+    color: var(--color-muted);
+    font-size: var(--font-text-small);
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__cover {
+    width: 100%;
+    max-width: 72ch;
+    height: auto;
+    margin-bottom: 28px;
+    border-radius: var(--border-radius);
+  }
+
+  &__text {
+    max-width: 68ch;
+  }
+
+  &--bg {
+    background-color: var(--color-surface);
+  }
+
+  &--white {
+    background-color: $palette-white;
+  }
+}

@@ -1,0 +1,42 @@
+// -----------------------------------------------------------------------------
+// В этом файле прописываются все стили относящиеся к шапке сайта
+// -----------------------------------------------------------------------------
+
+.header {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--color-line);
+
+  > .container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 24px;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .custom-logo {
+    width: auto;
+    max-height: 56px;
+  }
+
+  &__brand {
+    color: var(--color-accent);
+    font-weight: $weight-Bold;
+    font-size: var(--font-text-large);
+    line-height: var(--line-height-small);
+  }
+
+  &__skip {
+    position: absolute;
+    z-index: $z-index-header;
+    top: 0;
+    left: $container-padding;
+    padding: 12px $container-padding;
+    background-color: $palette-white;
+    transform: translateY(-110%);
+
+    &:focus {
+      transform: none;
+    }
+  }
+}

@@ -1,0 +1,10 @@
+.button--primary {
+  background-color: var(--color-accent);
+  color: $palette-white;
+
+  @media (hover: hover) {
+    &:hover:not(:disabled) {
+      background-color: color-mix(in sRGB, var(--color-accent) 80%, $palette-black);
+    }
+  }
+}

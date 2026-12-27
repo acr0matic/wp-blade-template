@@ -1,0 +1,23 @@
+// -----------------------------------------------------------------------------
+// В этом файле прописываются стили для мобильного меню
+// -----------------------------------------------------------------------------
+
+.header__toggle {
+  padding: 10px 14px;
+  border: 1px solid var(--color-accent);
+  border-radius: var(--border-radius);
+  background-color: transparent;
+  color: var(--color-accent);
+  cursor: pointer;
+
+  &[aria-expanded="true"] {
+    background-color: var(--color-accent);
+    color: $palette-white;
+  }
+}
+
+.nav--header {
+  @include mq($until: tablet) {
+    flex-basis: 100%;
+  }
+}

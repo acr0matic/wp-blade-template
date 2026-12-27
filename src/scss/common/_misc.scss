@@ -1,0 +1,43 @@
+// -----------------------------------------------------------------------------
+// В этом файле находятся всевозможные специфические стили
+// -----------------------------------------------------------------------------
+
+.is-scroll-locked {
+  overflow: hidden;
+}
+
+.screen-reader-text:not(:focus) {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+:focus-visible {
+  outline: 2px solid $color-text__primary;
+  outline-color: color-mix(in sRGB, var(--color-accent) 60%, $palette-black);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-delay: 0s !important;
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+.collapsed:not(.collapsed_show) {
+  display: none !important;
+}
+
+.scrollbar-hide {
+  ::-webkit-scrollbar {
+    display: none;
+  }
+}

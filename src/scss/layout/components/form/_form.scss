@@ -1,0 +1,14 @@
+.form {
+  &,
+  &__wrapper {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  &__action {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+}

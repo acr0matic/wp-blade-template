@@ -1,0 +1,7 @@
+@use "breakpoint";
+
+// Миксин mq() и переменные --bp-* используют одну карту контейнеров.
+@forward "breakpoint" show $generated-breakpoints;
+@forward "../../vendors/include/scss-libs/sass-mq/sass-mq" with (
+  $breakpoints: breakpoint.$generated-breakpoints
+);

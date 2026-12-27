@@ -1,0 +1,85 @@
+.modal {
+  position: fixed;
+  z-index: $z-index-modal;
+  inset: 0;
+
+  visibility: hidden;
+  pointer-events: none;
+  // Не задерживаем фокус при открытии, скрываем только после затухания.
+
+  transition: visibility 0s $transition-time;
+
+  &.is-show {
+    visibility: visible;
+    pointer-events: auto;
+    transition-delay: 0s;
+
+    .modal__overlay {
+      opacity: 1;
+    }
+
+    .modal__container {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  &__overlay {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    overflow-y: auto;
+
+    height: 100dvh;
+    padding: 40px 20px;
+    background-color: rgba($color: $palette-black, $alpha: 0.35);
+
+    opacity: 0;
+    transition: opacity $transition-time var(--ease-out);
+    scrollbar-gutter: stable;
+  }
+
+  &__container {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    max-width: 520px;
+    margin: auto;
+    padding-top: 32px;
+    border-radius: var(--border-radius);
+    background: $palette-white;
+    opacity: 0;
+    transform: scale(0.96);
+    transition:
+      opacity $transition-time var(--ease-out),
+      transform $transition-time var(--ease-out);
+  }
+
+  &__wrapper {
+    padding: 0 24px 32px;
+  }
+
+  &__close {
+    position: absolute;
+    z-index: 3;
+    top: 12px;
+    right: 12px;
+    padding: 10px;
+
+    border: none;
+    background-color: transparent;
+    color: $color-text__primary;
+
+    cursor: pointer;
+  }
+
+  &__header {
+    margin-bottom: 24px;
+    padding-inline-end: 40px;
+  }
+}

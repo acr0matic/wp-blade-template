@@ -1,0 +1,38 @@
+// -----------------------------------------------------------------------------
+// В этом файле прописываются все стили относящиеся к блоку навигации
+// -----------------------------------------------------------------------------
+
+.nav {
+  &:not([hidden]),
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    align-items: center;
+  }
+
+  &__list {
+    @include mq($until: tablet) {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  .sub-menu {
+    display: grid;
+    gap: 4px;
+    font-size: var(--font-text-small);
+    padding-inline-start: 16px;
+  }
+
+  a {
+    display: inline-block;
+    padding: 4px 0;
+  }
+
+  a[aria-current="page"],
+  .nav__list a:hover {
+    text-decoration: underline var(--color-accent) 2px;
+    text-underline-offset: 4px;
+  }
+}

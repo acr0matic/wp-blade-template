@@ -1,0 +1,10 @@
+.g-breadcrumbs {
+  padding-top: 24px;
+  font-size: var(--font-text-small);
+
+  a {
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+    text-underline-offset: 3px;
+  }
+}

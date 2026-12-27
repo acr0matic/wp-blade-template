@@ -1,0 +1,60 @@
+.lazy {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    width: 32px;
+    height: 32px;
+    margin: auto;
+    border: 3px solid var(--color-line);
+    border-top-color: var(--color-accent);
+    border-radius: 50%;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity $transition-time ease, visibility $transition-time;
+  }
+
+  &--preloader {
+    &::after {
+      opacity: 1;
+      visibility: visible;
+
+      @media (prefers-reduced-motion: no-preference) {
+        animation: lazy-spin 1s linear infinite;
+      }
+    }
+  }
+
+  &__item {
+    opacity: 0;
+    visibility: hidden;
+
+    transition: opacity $transition-time var(--ease-out), visibility $transition-time;
+
+    &--blur {
+      opacity: 1;
+      visibility: visible;
+
+      filter: blur(10px);
+    }
+  }
+}
+
+.lazy__item.loaded,
+.lazy__item.error {
+  opacity: 1;
+  visibility: visible;
+
+  filter: none;
+}
+
+@keyframes lazy-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}

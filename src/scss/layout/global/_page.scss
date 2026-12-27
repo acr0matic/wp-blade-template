@@ -1,0 +1,20 @@
+// -----------------------------------------------------------------------------
+// В этом файле прописываются стили относящиеся ко всем страницам
+// -----------------------------------------------------------------------------
+
+body.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  background: linear-gradient(var(--color-surface), $palette-white 22rem) no-repeat;
+  overflow-wrap: anywhere;
+  accent-color: var(--color-accent);
+
+  & > main {
+    flex-grow: 1;
+  }
+
+  .page__body:focus-visible {
+    outline-offset: -2px;
+  }
+}

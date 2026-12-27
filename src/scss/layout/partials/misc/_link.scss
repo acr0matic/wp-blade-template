@@ -1,0 +1,27 @@
+.link {
+  cursor: pointer;
+  transition: color $transition-time var(--ease-out);
+
+  @media (hover: hover) {
+    &:hover {
+      color: var(--color-accent);
+      text-decoration: underline var(--color-accent) 2px;
+      text-underline-offset: 4px;
+    }
+  }
+
+  &--underline {
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+    text-underline-offset: 4px;
+  }
+}
+
+.link-stretched {
+  &::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+  }
+}

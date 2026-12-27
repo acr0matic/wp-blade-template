@@ -1,0 +1,32 @@
+.button {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+
+  padding: 12px 22px;
+  border: none;
+  border-radius: var(--border-radius);
+
+  background-color: transparent;
+
+  color: inherit;
+  font-weight: $weight-SemiBold;
+  line-height: var(--line-height-medium);
+  text-align: center;
+
+  cursor: pointer;
+
+  transition: background-color $transition-time var(--ease-out), transform 160ms var(--ease-out);
+
+  @media (prefers-reduced-motion: no-preference) {
+    &:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+}

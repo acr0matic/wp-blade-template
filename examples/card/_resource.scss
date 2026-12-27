@@ -1,0 +1,17 @@
+.card-resource {
+  display: grid;
+  gap: 16px;
+  color: var(--color-accent);
+
+  &__cover {
+    overflow: hidden;
+    aspect-ratio: 3 / 2;
+    border-radius: var(--border-radius);
+  }
+
+  &__title {
+    font-size: var(--font-text-big);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
